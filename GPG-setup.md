@@ -31,11 +31,15 @@ First of all create a new configuration by pressing Ctrl+N. This will reset all 
 
 ## Choose encryption mode
 
+![Encryption mode](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_encryption.png)
+
 First of all, the wizard ask you if you would like to use symetric (AES) or asymetric encryption (GPG). 
 Let's choose the more secure method, and select **GPG**.
 Click **Next** to continue.
 
 ## Choose GPG home directory
+
+![GPG home directory](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_gpg_home_directory.png)
 
 In order for the wizard to display your GPG keys, you have to browse for a place where they are stored.
 Usually, GPG keys are stored in _~/.gnupg_, but I prefer to point to another place not to mix with other keys.
@@ -44,23 +48,34 @@ Click **Next** to continue.
 
 ## Select the GPG signer key id
 
+![GPG signer id](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_gpg_signer_id.png)
+
 Click on **Browse for signer GPG key ID**. Either you find an existing key in the table or you have to create a new one. Once this is done, fill in the **Passphrase** field in the wizard.
 Click **Next** to continue.
 
 ## Select the GPG recipient key id
+
+![GPG recipient id](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_gpg_recipient_id.png)
 
 Click on **Browse for recipient GPG key id** to select Fwknop server key. If the Fwknop server GPG key is available in the table then you can select it. If not, click on **Import** and browse for it - the file with created at the beginning of this howto. The table should be updated accordingly, and you can select it.
 Click **Next** to continue.
 
 ## Enable / Disable HMAC authentication
 
+![HMAC](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_hmac.png)
+
 You can create a random HMAC key, or leave it empty if you do not want to use this feature. The first option is the recommended one.
 Click **Next** to continue.
 
 ## Configure remote access
+
+![Access](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_access.png)
+
 Usually users want the Fwknop server to grant them access to their SSH server
 
 ## Configure remote host IP address
+
+![Remote host](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_remote_host.png)
 
 At the end, fill in the IP address of the remote SPA server. Let's say "127.0.0.1" in my example. and click finish
 
