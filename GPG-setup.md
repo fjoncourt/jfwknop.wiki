@@ -94,7 +94,9 @@ First of all we have to create the server configuration files, to do that, click
 
 Copy both files on the server and run the following script to automatically performed the above actions:
 
+```
 # ./import_access_file access.conf
+```
 
 ```
 #!/bin/sh
