@@ -21,20 +21,20 @@ Then you can export it by issuing the following command:
 gpg --armor --export "Fwknop server" > /root/fwknop.server.asc
 ```
 
-Then, you can send it by email, SSH, uploding it to a public key server or whatever mean you want.
+You can send it by email, SSH, uploading it to a public key server or whatever mean you want.
 
 # Setting up Fwknop client with JFwknop
 
 Run JFwknop user interface.
 
-First of all create a new configuration by pressing Ctrl+N. This will reset all fields to their default value in case you have another configuration loaded. Then, you can use the wizard to create a setup from the toolbar **Wizard >> Easy setup**.
+First of all, create a new configuration by pressing Ctrl+N. This will reset all fields to their default value in case you have another configuration loaded. Use the wizard, from the toolbar **Wizard >> Easy setup**, to create a setup .
 
 ## Choose encryption mode
 
 ![Encryption mode](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_encryption.png)
 
 First of all, the wizard ask you if you would like to use symetric (AES) or asymetric encryption (GPG). 
-Let's choose the more secure method, and select **GPG**.
+Let's choose the more secure method, and select **GnuPG**.
 Click **Next** to continue.
 
 ## Choose GPG home directory
@@ -43,7 +43,7 @@ Click **Next** to continue.
 
 In order for the wizard to display your GPG keys, you have to browse for a place where they are stored.
 Usually, GPG keys are stored in _~/.gnupg_, but I prefer to point to another place not to mix with other keys.
-By default, JFwknop does not have its own GPG home directory created. By clicking on **Create GPG home directory**, JFwknop created a GPG home directory in _~/.jfwknop/.gnupg_ that contains empty public and private keyrings. 
+By default, JFwknop does not have its own GPG home directory created. By clicking on **Create GPG home directory**, JFwknop creates a GPG home directory in _~/.jfwknop/.gnupg_ that contains empty public and private keyrings. 
 Click **Next** to continue.
 
 ## Select the GPG signer key id
@@ -57,7 +57,7 @@ Click **Next** to continue.
 
 ![GPG recipient id](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_gpg_recipient_id.png)
 
-Click on **Browse for recipient GPG key id** to select Fwknop server key. If the Fwknop server GPG key is available in the table then you can select it. If not, click on **Import** and browse for it - the file with created at the beginning of this howto. The table should be updated accordingly, and you can select it.
+Click on **Browse for existing GPG recipient key id** to select Fwknop server key. If the Fwknop server GPG key is available in the table then you can select it. If not, click on **Import** and browse for it - the file you created at the beginning of this howto. The table should be updated accordingly, and then you can select the key.
 Click **Next** to continue.
 
 ## Enable / Disable HMAC authentication
@@ -77,6 +77,58 @@ Usually users want the Fwknop server to grant them access to their SSH server
 
 ![Remote host](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/wizard_remote_host.png)
 
-At the end, fill in the IP address of the remote SPA server. Let's say "127.0.0.1" in my example. and click finish
+At the end, fill in the IP address of the remote SPA server.
+Click **Finish**.
 
-As I am testing on this on my local network and I have more than one network interfaces on my computer, I update the IP address field in the General tab to select the loopback interface.
+## Tune
+All fields should be filled in according to the wizard settings.
+By default, JFwknop enables automatic IP resolution. In my case, I change the **IP address** in the General tab to use loopback interface since the server and client are hosted on the same machine
+
+# Generate server files
+
+We have finished setting up our configuration for the client, and we are able to send SPA packets to the server. However, they are rejected since we have to let the server know about these new settings. 
+
+First of all we have to create the server configuration files, to do that, click on **Tools >> Generate server files** in the toolbar. Open a file manager and go to ~/.jfwknop directory - You should see:
+ * an __.asc file__: client public GPG key exported - This key must be imported into the fwknop server keyring and signed by the fwknop server GPG key
+ * an __access.conf__ file. This file provides the client setup from the server point of view and will be added to /etc/fwknop/access.d/ directory
+
+Copy both files on the server and run the following script to automatically performed the above actions:
+
+# ./import_access_file access.conf
+
+```
+#!/bin/sh
+
+accessFile=$1;
+
+# Fetch GPG_REMOTE_ID in order to know the key to import into fwknop server keyring
+gpgClientId=`awk '$1 == "'GPG_REMOTE_ID'" { print $2}' $accessFile`
+# Fetch GPG_DECRYPT_ID in order to know which key is used by the fwknop server
+gpgServerId=`awk '$1 == "'GPG_DECRYPT_ID'" { print $2}' $accessFile`
+
+# Build gpg client id filename so that we can import it
+remoteGpgKey="$gpgClientId.asc"
+
+
+echo "Importing $remoteGpgKey into fwknop server keyring"
+gpg --import $remoteGpgKey
+echo "Signing $remoteGpgKey key with $gpgServerI"
+gpg --default-key $gpgServerId --sign-key $gpgClientId
+
+echo "Setting up access file"
+cp $accessFile /etc/fwknop/access.d/;
+chown root:root /etc/fwknop/access.d/*
+chmod 600 /etc/fwknop/access.d/*
+```
+
+Edit __/etc/fwknop/access.d/access.conf__ and update the following line with the fwknop server GPG key passphrase
+
+```
+GPG_DECRYPT_PW                      __CHANGEME__
+```
+
+Restart fwknop-server /etc/init.d.fwknop-server restart
+
+
+
+# Send SPA packet and enjoy
