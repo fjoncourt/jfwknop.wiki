@@ -1,5 +1,5 @@
 # Export Fwknop server GPG public key
-I suppose, you have already set up a GPG key for you Fwknop server. In order to configure the remote Fwknop client we are going to send it to our client
+I suppose, you have already set up a GPG key for you Fwknop server. In order to configure the remote Fwknop client we are going to send it to our client.
 
 First of all, you need to export your Fwknop server GPG public key.
 
@@ -27,16 +27,19 @@ Then, you can send it by email, SSH, uploding it to a public key server or whate
 
 Run JFwknop user interface.
 
-First of all create a new configuration by pressing Ctrl+N. This will reset all fields to their default value in case you have another configuration loaded. Then, you can use the wizard to create a setup from the toolbar "Wizard >> Easy setup".
+First of all create a new configuration by pressing Ctrl+N. This will reset all fields to their default value in case you have another configuration loaded. Then, you can use the wizard to create a setup from the toolbar **Wizard >> Easy setup**.
 
 ## Choose encryption mode
 
-First of all, the wizard ask you if you would like to used symetric (AES) or asymetric encryption (GPG). 
-Let's choose the best one, and select GPG. Click next to continue.
+First of all, the wizard ask you if you would like to use symetric (AES) or asymetric encryption (GPG). 
+Let's choose the more secure method, and select **GPG**.
+Click **Next** to continue.
 
 ## Choose GPG home directory
 
-In this screen the wizard wants to know where GPG keys are stored. If you want to use your default GPG keyring browse for ~/.gnupg directory, otherwise you can create a JFwknop keyring by pressing "Create GPG home directory". The last option will create an empty GPG home directory at ~/.jfwknop/.gnupg.
+In order for the wizard to display your GPG keys, you have to browse for a place where they are stored.
+Usually, GPG keys are stored in ~/.gnupg, but I prefer to point to another place not to mix with other keys.
+By default, JFwknop does not have its own GPG home directory created. By clicking on **Create GPG home directory**, JFwknop created a GPG home directory in ~/.jfwknop/.gnupg that contains empty public and private keyrings. 
 
 ## Select the GPG signer key id
 
