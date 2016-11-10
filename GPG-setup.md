@@ -102,17 +102,29 @@ You should see:
 JFwknop has previously generated the required files. Now we need to push them to the remote Fwknop server.
 You can still achieve this with JFwknop, by using the SSH export feature available from the toolbar (**Tools >> Export file to remote server**).
 
+![JFwknop SSH sender](https://github.com/fjoncourt/jfwknop/blob/wiki/screenshots/ssh_sender.png)
+
+## Default setup for fwknopd
+
+Ensure the following line is commented out in /etc/fwknopd/access.conf:
+
+```
+%include_folder /etc/fwknop/access.d
+```
+and create /etc/fwknopd/access.d directory if it does not exist.
+
 ## Update server configuration
 
 Run the following script to automatically:
  * Import the Fwknop client GPG key into the Fwknop keyring
  * Sign the Fwknop client GPG key with the Fwknop server GPG key
- *
+ * Add the access.conf file to /etc/fwknopd/access.d/
 
 ```
 # ./import_access_file access.conf
 ```
 
+Here is the source code for the script
 ```
 #!/bin/sh
 
@@ -146,6 +158,4 @@ GPG_DECRYPT_PW                      __CHANGEME__
 
 Restart fwknop-server /etc/init.d.fwknop-server restart
 
-
-
-# Send SPA packet and enjoy
+# Send SPA packet with JFwknop and enjoy
