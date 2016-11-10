@@ -84,15 +84,30 @@ Click **Finish**.
 All fields should be filled in according to the wizard settings.
 By default, JFwknop enables automatic IP resolution. In my case, I change the **IP address** in the General tab to use loopback interface since the server and client are hosted on the same machine
 
-# Generate server files
+# Configure Fwknop server
 
 We have finished setting up our configuration for the client, and we are able to send SPA packets to the server. However, they are rejected since we have to let the server know about these new settings. 
 
-First of all we have to create the server configuration files, to do that, click on **Tools >> Generate server files** in the toolbar. Open a file manager and go to ~/.jfwknop directory - You should see:
+## Generate server files
+
+First of all we have to create the server configuration files, to do that, click on **Tools >> Generate server files** in JFwknop toolbar with your configuration loaded.
+Open a file manager and go to ~/.jfwknop directory.
+
+You should see:
  * an __.asc file__: client public GPG key exported - This key must be imported into the fwknop server keyring and signed by the fwknop server GPG key
  * an __access.conf__ file. This file provides the client setup from the server point of view and will be added to /etc/fwknop/access.d/ directory
 
-Copy both files on the server and run the following script to automatically performed the above actions:
+## Export files to Fwknop server
+
+JFwknop has previously generated the required files. Now we need to push them to the remote Fwknop server.
+You can still achieve this with JFwknop, by using the SSH export feature available from the toolbar (**Tools >> Export file to remote server**).
+
+## Update server configuration
+
+Run the following script to automatically:
+ * Import the Fwknop client GPG key into the Fwknop keyring
+ * Sign the Fwknop client GPG key with the Fwknop server GPG key
+ *
 
 ```
 # ./import_access_file access.conf
